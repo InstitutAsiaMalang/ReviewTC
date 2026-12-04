@@ -77,6 +77,7 @@ let step = 0, d = {mood:0,materi:0,pemateri:0,fasilitas:0,seru:0,tags:[],daftar:
 function h(tag, attrs, ...kids){
   const e = document.createElement(tag);
   for (const k in (attrs||{})) {
+    if (attrs[k] == null) continue;
     if (k === 'class') e.className = attrs[k];
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
     else e.setAttribute(k, attrs[k]);
