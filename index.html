@@ -147,7 +147,7 @@ function render(){
   let c;
   if (s.type==='kontak'){
     const f = (k,ph)=>{const i=h('input',{placeholder:ph,value:d[k]});i.addEventListener('input',()=>d[k]=i.value);return i;};
-    c = h('div',{}, h('h1',{},'Last! ',h('em',{},'Biar kami kabari')), h('p',{class:'sub'},'Opsional, boleh dikosongkan.'),
+    c = h('div',{}, h('h1',{},'Last! ',h('em',{},'Biar kami kabari')), h('p',{class:'sub'},'Boleh isi data kamu ya.'),
       h('div',{class:'card'}, f('nama','Nama'), f('sekolah','Asal sekolah'), f('wa','No. WhatsApp'), nav));
   } else if (s.type==='bintang'){
     c = h('div',{}, s.qs.length>1 ? h('h1',{},'Kasih ',h('em',{},'bintang'),' dong ⭐') : h('h1',{},s.qs[0].q),
@@ -172,7 +172,7 @@ async function submit(){
     else { const r = JSON.parse(localStorage.getItem('reviews')||'[]'); r.push({waktu:new Date().toISOString(),...who,...a}); localStorage.setItem('reviews',JSON.stringify(r)); }
   }catch(e){ alert('Koneksi bermasalah, coba kirim lagi ya 🙏'); return; }
   shell(h('div',{class:'card done'}, h('div',{class:'big'},'🎉'), h('h1',{},'Makasih, ',h('em',{},d.nama||'Kamu'),'!'),
-    h('p',{class:'sub'},'Review kamu sudah masuk. Sampai ketemu di kampus Asia!'), h('p',{class:'sub'},'@institutasia')),100);
+    h('p',{class:'sub'},'Review kamu sudah masuk. Terimakasih atas partisipasinya..'), h('p',{class:'sub'},'@institutasia')),100);
 }
 
 /* ---------- DASHBOARD ---------- */
