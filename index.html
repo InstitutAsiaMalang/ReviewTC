@@ -172,7 +172,7 @@ async function submit(){
     else { const r = JSON.parse(localStorage.getItem('reviews')||'[]'); r.push({waktu:new Date().toISOString(),...who,...a}); localStorage.setItem('reviews',JSON.stringify(r)); }
   }catch(e){ alert('Koneksi bermasalah, coba kirim lagi ya 🙏'); return; }
   shell(h('div',{class:'card done'}, h('div',{class:'big'},'🎉'), h('h1',{},'Makasih, ',h('em',{},d.nama||'Kamu'),'!'),
-    h('p',{class:'sub'},'Review kamu sudah masuk. Terimakasih atas partisipasinya..'), h('p',{class:'sub'},'@institutasia')),100);
+    h('p',{class:'sub'},'Review kamu sudah masuk. Terimakasih atas partisipasinya..'), h('p',{class:'sub'},'@institut_asia')),100);
 }
 
 /* ---------- DASHBOARD ---------- */
