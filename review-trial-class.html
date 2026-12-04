@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Trial Class – Institut Asia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14233f;--gold:#f5b82e;--red:#e5484d;--bg:#f6f7fb;--card:#fff;--mut:#6b7488;--line:#e4e7f0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--navy);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--mut)}
+.top b{color:var(--navy)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin:14px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .4s}
+h1{font-size:28px;line-height:1.15;font-weight:800}
+h1 em{font-style:normal;background:var(--gold);padding:0 6px;border-radius:6px}
+p.sub{color:var(--mut);margin:8px 0 22px;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(20,35,63,.07);animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.moods{display:flex;justify-content:space-between;gap:6px}
+.mood{flex:1;border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 0 8px;font-size:32px;cursor:pointer;transition:.2s}
+.mood small{display:block;font-size:10px;font-weight:600;color:var(--mut);margin-top:4px}
+.mood.on{border-color:var(--gold);background:#fff8e3;transform:translateY(-4px) scale(1.06)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row span{font-weight:600;font-size:14px}
+.stars button{background:none;border:0;font-size:26px;color:var(--line);cursor:pointer;padding:0 1px;transition:.15s}
+.stars button.on{color:var(--gold);transform:scale(1.1)}
+h3{font-size:14px;margin:18px 0 10px}h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:600 13px inherit;font-family:inherit;color:var(--navy);cursor:pointer;transition:.2s}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+textarea,input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:500 14px 'Plus Jakarta Sans',sans-serif;color:var(--navy);margin-bottom:10px;outline:none}
+textarea:focus,input:focus{border-color:var(--gold)}textarea{min-height:90px;resize:vertical}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;border:0;border-radius:14px;padding:15px;font:800 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;background:var(--red);color:#fff;transition:.2s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line);flex:.45}
+.btn:disabled{opacity:.4}
+.done{text-align:center;padding:30px 10px}.done .big{font-size:64px}
+.tag{font-size:12px;color:var(--mut);margin-top:22px;text-align:center}
+.hide{display:none}
+/* admin */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(20,35,63,.06)}
+.stat b{font-size:28px;display:block}.stat span{font-size:12px;color:var(--mut);font-weight:600}
+.m{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px;font-weight:600}
+.m label{width:90px}.m .t{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.m .t i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:9px}
+.m em{width:34px;font-style:normal;text-align:right}
+.cm{background:#fffaf0;border-left:4px solid var(--gold);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:13px}
+.cm small{display:block;color:var(--mut);margin-top:4px}
+.sec{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ====== SETTING (ubah di sini) ====== */
+const CONFIG = {
+  EVENT: "Trial Class Institut Asia",
+  TANGGAL: "12 Desember 2026",
+  API: "",            // tempel URL Web App Google Apps Script di sini. Kosong = mode demo (data di browser)
+  PIN: "asia2026"     // PIN dashboard hasil: buka halaman ini + #admin
+};
+/* ==================================== */
+
+const $app = document.getElementById('app');
+const MOODS = [['😩','Zzz'],['😕','Kurang'],['😐','Biasa'],['😄','Seru'],['🤩','Gokil!']];
+const ASPEK = [['materi','📚 Materi kelas'],['pemateri','🎤 Pemateri / dosen'],['fasilitas','🏫 Fasilitas & lab'],['seru','🔥 Keseruan acara']];
+const TAGS = ['Praktik langsung','Dosennya asik','Lab keren','Kampusnya nyaman','Snack & merch','Games & hadiah','Info beasiswa','Suasana santai'];
+const DAFTAR = ['Pasti daftar 🚀','Lagi mikir 🤔','Belum dulu 🙏'];
+let step = 0, d = {mood:0,materi:0,pemateri:0,fasilitas:0,seru:0,tags:[],daftar:'',saran:'',nama:'',sekolah:'',wa:''};
+
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (attrs||{})) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  kids.flat().forEach(c => e.append(c && c.nodeType ? c : document.createTextNode(c ?? '')));
+  return e;
+}
+function shell(inner, prog){
+  $app.replaceChildren(
+    h('div',{class:'top'}, h('span',{}, 'INSTITUT ', h('b',{},'ASIA')), h('span',{}, CONFIG.TANGGAL)),
+    h('div',{class:'bar'}, h('i',{style:`width:${prog}%`})),
+    inner
+  );
+}
+
+/* ---------- FORM PESERTA ---------- */
+function stars(key){
+  const box = h('div',{class:'stars'});
+  for (let i=1;i<=5;i++) box.append(h('button',{type:'button',class:d[key]>=i?'on':'',onclick:()=>{d[key]=i;render();}},'★'));
+  return box;
+}
+function render(){
+  if (location.hash === '#admin') return admin();
+  const nav = (ok, label='Lanjut →') => h('div',{class:'nav'},
+    step>0 ? h('button',{class:'btn ghost',onclick:()=>{step--;render();}},'← Balik') : '',
+    h('button',{class:'btn',disabled:ok?null:'',onclick:()=>{ if(step===3) return submit(); step++; render(); }}, label));
+  let c;
+  if (step===0){
+    c = h('div',{},
+      h('h1',{},'Gimana ',h('em',{},'trial class'),' tadi?'),
+      h('p',{class:'sub'},'Cuma 1 menit. Jawabanmu bikin acara berikutnya makin keren.'),
+      h('div',{class:'card'},
+        h('div',{class:'moods'}, MOODS.map((m,i)=>h('button',{class:'mood'+(d.mood===i+1?' on':''),onclick:()=>{d.mood=i+1;render();}}, m[0], h('small',{},m[1])))),
+        nav(d.mood)));
+  } else if (step===1){
+    c = h('div',{},
+      h('h1',{},'Kasih ',h('em',{},'bintang'),' dong ⭐'),
+      h('p',{class:'sub'},'Jujur aja, kami siap dengar.'),
+      h('div',{class:'card'}, ASPEK.map(a=>h('div',{class:'row'},h('span',{},a[1]),stars(a[0]))),
+        nav(ASPEK.every(a=>d[a[0]]))));
+  } else if (step===2){
+    c = h('div',{},
+      h('h1',{},'Paling ',h('em',{},'berkesan'),'?'),
+      h('p',{class:'sub'},'Boleh pilih lebih dari satu.'),
+      h('div',{class:'card'},
+        h('h3',{},'Yang bikin seru'),
+        h('div',{class:'chips'}, TAGS.map(t=>h('button',{class:'chip'+(d.tags.includes(t)?' on':''),onclick:()=>{d.tags = d.tags.includes(t)?d.tags.filter(x=>x!==t):[...d.tags,t];render();}},t))),
+        h('h3',{},'Setelah ini, kamu…'),
+        h('div',{class:'chips'}, DAFTAR.map(t=>h('button',{class:'chip'+(d.daftar===t?' on':''),onclick:()=>{d.daftar=t;render();}},t))),
+        nav(d.daftar)));
+  } else {
+    const ta = h('textarea',{placeholder:'Apa yang masih kurang? Ide buat acara selanjutnya?'}); ta.value = d.saran;
+    ta.addEventListener('input',()=>d.saran=ta.value);
+    const f = (k,ph)=>{const i=h('input',{placeholder:ph,value:d[k]});i.addEventListener('input',()=>d[k]=i.value);return i;};
+    c = h('div',{},
+      h('h1',{},'Last! ',h('em',{},'Kritik & saran')),
+      h('p',{class:'sub'},'Kekurangan itu bahan kami buat naik level.'),
+      h('div',{class:'card'}, ta,
+        h('h3',{},'Opsional, biar kami bisa kabari info pendaftaran'),
+        f('nama','Nama'), f('sekolah','Asal sekolah'), f('wa','No. WhatsApp'),
+        nav(true,'Kirim review 🚀')));
+  }
+  shell(c, (step/4)*100 + 8);
+  $app.append(h('p',{class:'tag'},'Kuliah Asik Kekinian ✨'));
+}
+
+async function submit(){
+  const row = {...d, t:new Date().toISOString(), tags:d.tags.join(', ')};
+  try{
+    if (CONFIG.API) await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(row)});
+    else { const a = JSON.parse(localStorage.getItem('reviews')||'[]'); a.push(row); localStorage.setItem('reviews',JSON.stringify(a)); }
+  }catch(e){ alert('Koneksi bermasalah, coba kirim lagi ya 🙏'); return; }
+  shell(h('div',{class:'card done'}, h('div',{class:'big'},'🎉'), h('h1',{},'Makasih, ',h('em',{},d.nama||'Kamu'),'!'),
+    h('p',{class:'sub'},'Review kamu sudah masuk. Sampai ketemu di kampus Asia!'),
+    h('p',{class:'sub'},'@institutasia')),100);
+}
+
+/* ---------- DASHBOARD ADMIN ---------- */
+async function admin(pin){
+  if (pin !== CONFIG.PIN){
+    const i = h('input',{type:'password',placeholder:'PIN panitia'});
+    return shell(h('div',{class:'card'}, h('h1',{},'Hasil ',h('em',{},'review')), h('p',{class:'sub'},'Khusus panitia.'), i,
+      h('div',{class:'nav'},h('button',{class:'btn',onclick:()=>admin(i.value)},'Buka'))),0);
+  }
+  let rows=[];
+  try{
+    rows = CONFIG.API ? await (await fetch(CONFIG.API+'?pin='+encodeURIComponent(pin))).json() : JSON.parse(localStorage.getItem('reviews')||'[]');
+  }catch(e){ return shell(h('div',{class:'card'},'Gagal ambil data.'),0); }
+  const n = rows.length, avg = k => n ? (rows.reduce((s,r)=>s+(+r[k]||0),0)/n) : 0;
+  const pct = x => n ? Math.round(rows.filter(r=>(r.daftar||'').startsWith(x)).length/n*100) : 0;
+  const bar = (label,val,max=5) => h('div',{class:'m'},h('label',{},label),h('div',{class:'t'},h('i',{style:`width:${val/max*100}%`})),h('em',{},val%1?val.toFixed(1):val));
+  const tagCount = {}; rows.forEach(r=>String(r.tags||'').split(', ').filter(Boolean).forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+  const saran = rows.filter(r=>(r.saran||'').trim());
+  const csv = () => {
+    const cols = ['t','mood','materi','pemateri','fasilitas','seru','tags','daftar','saran','nama','sekolah','wa'];
+    const q = v => '"'+String(v??'').replace(/"/g,'""')+'"';
+    const blob = new Blob([[cols.join(','),...rows.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n')],{type:'text/csv'});
+    const a = h('a',{href:URL.createObjectURL(blob),download:'review-trial-class.csv'}); document.body.append(a); a.click(); a.remove();
+  };
+  shell(h('div',{},
+    h('h1',{},'Hasil ',h('em',{},'review')),
+    h('p',{class:'sub'},CONFIG.EVENT+' · '+CONFIG.TANGGAL),
+    h('div',{class:'grid'},
+      h('div',{class:'stat'},h('b',{},n),h('span',{},'Responden')),
+      h('div',{class:'stat'},h('b',{},avg('mood').toFixed(1)+' / 5'),h('span',{},'Kepuasan umum')),
+      h('div',{class:'stat'},h('b',{},pct('Pasti')+'%'),h('span',{},'Pasti daftar')),
+      h('div',{class:'stat'},h('b',{},pct('Lagi')+'%'),h('span',{},'Masih mikir'))),
+    h('div',{class:'card sec'},h('h3',{},'Rata-rata per aspek'), ASPEK.map(a=>bar(a[1].slice(3),+avg(a[0]).toFixed(1)))),
+    h('div',{class:'card sec'},h('h3',{},'Yang paling berkesan'), Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).map(([t,c])=>bar(t.slice(0,12),c,Math.max(...Object.values(tagCount))))),
+    h('div',{class:'card sec'},h('h3',{},'Kritik & saran ('+saran.length+')'), saran.length?saran.map(r=>h('div',{class:'cm'},r.saran,h('small',{},[r.nama,r.sekolah].filter(Boolean).join(' · ')||'Anonim'))):'Belum ada.'),
+    h('div',{class:'nav'},h('button',{class:'btn',onclick:csv},'⬇ Export CSV'))),100);
+}
+window.addEventListener('hashchange',()=>{step=0;render();});
+render();
+</script>
+</body>
+</html>
